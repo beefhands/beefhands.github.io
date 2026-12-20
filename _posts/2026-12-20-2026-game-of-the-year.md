@@ -33,3 +33,13 @@ It's still a time-waster of a game, where much of the replayability comes from t
 - **Best Remake:** The Legend of Zelda: Ocarina of Time. It's not feature-loaded or updated much from the original, and it didn't need to be. Once I hit the Forest Temple and got to experience classic 3D Zelda puzzles in high fidelity, I was totally hooked. Insanely good game, and this barebones remake proves it's timeless in design.
 
 - **2027's Most Anticipated:** This probably should be the new Metroid title or the finale of the Final Fantasy VII remake series, but it's the Resident Evil Code Veronica remake, expected in Fall 2027. I played so much RE this year that I can't help but be excited for it.
+
+## Past winners
+
+- **2025:** Clair Obscur: Expedition 33
+- **2024:** Dark Souls II
+- **2023:** Armored Core VI: Fires of Rubicon
+- **2022:** Final Fantasy XIV
+- **2021:** Metroid Dread
+- **2020:** The Legend of Zelda: Majora's Mask 3D
+- **2019:** World of Warcraft: Classic
