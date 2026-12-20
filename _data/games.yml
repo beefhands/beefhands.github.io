@@ -1,5 +1,6 @@
 # Games beaten, by year. Newest year first.
-# platform is optional. goty is optional (same shape as a game).
+# platform and post (a site-relative URL to link the title to) are optional.
+# goty is optional (same shape as a game).
 #
 # - year: 2026
 #   goty:
@@ -9,13 +10,13 @@
 #       platform: "PC"
 
 currently_playing:
+  - title: "Metal Gear Solid 4: Guns of the Patriots"
+  - title: "Metal Gear Solid: Peace Walker"
   - title: "Ace Combat 8: Wings of Theve"
   - title: "Thief: The Dark Project Remastered"
   - title: "Final Fantasy Resonance"
-  - title: "Metal Gear Solid"
 
 on_pause:
-  - title: "System Shock 2"
   - title: "Deus Ex"
   - title: "Agent 64: Spies Never Die"
   - title: "Orbitals"
@@ -26,9 +27,14 @@ on_pause:
 
 years:
   - year: 2026
+    goty:
+      title: "Pokopia"
+      platform: "Switch 2"
+      post: "/2026-game-of-the-year.html"
     games:
       - title: "Pokopia"
         platform: "Switch 2"
+        post: "/2026-game-of-the-year.html"
       - title: "Dispatch"
       - title: "Deus Ex: Human Revolution"
       - title: "Deus Ex: Mankind Divided"

@@ -49,12 +49,12 @@ layout: default
 <section class="games-year">
   <h2>{{ year_entry.year }}</h2>
   {% if year_entry.goty %}
-  <p class="goty"><span class="goty-label">goty</span> {{ year_entry.goty.title }}{% if year_entry.goty.platform %} <span class="game-platform">[{{ year_entry.goty.platform }}]</span>{% endif %}</p>
+  <p class="goty"><span class="goty-label">goty</span> {% if year_entry.goty.post %}<a href="{{ year_entry.goty.post | relative_url }}">{{ year_entry.goty.title }}</a>{% else %}{{ year_entry.goty.title }}{% endif %}{% if year_entry.goty.platform %} <span class="game-platform">[{{ year_entry.goty.platform }}]</span>{% endif %}</p>
   {% endif %}
   {% if year_entry.games.size > 0 %}
   <ol>
     {% for game in year_entry.games %}
-    <li>{{ game.title }}{% if game.platform %} <span class="game-platform">[{{ game.platform }}]</span>{% endif %}</li>
+    <li>{% if game.post %}<a href="{{ game.post | relative_url }}">{{ game.title }}</a>{% else %}{{ game.title }}{% endif %}{% if game.platform %} <span class="game-platform">[{{ game.platform }}]</span>{% endif %}</li>
     {% endfor %}
   </ol>
   {% elsif year_entry.goty == nil %}
