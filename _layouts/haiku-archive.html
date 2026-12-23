@@ -37,12 +37,10 @@ layout: default
 {% assign month_names = "jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec" | split: "," %}
 
 <style>
-.haiku-tracker { margin: 1em 0 2em; font-family: monospace; font-size: 0.85em; }
-.haiku-tracker .tracker-year { display: flex; gap: 0.6em; margin: 0 0 1.2em; }
-.haiku-tracker .year-label { width: 3em; opacity: 0.7; flex-shrink: 0; }
-.haiku-tracker .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; flex: 1; max-width: 360px; }
-.haiku-tracker .month { display: flex; flex-direction: column; gap: 3px; }
-.haiku-tracker .month-label { text-align: center; font-size: 0.8em; opacity: 0.6; }
+.haiku-tracker { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1em 2em; margin: 1em 0 2em; font-family: monospace; font-size: 0.85em; line-height: 1.2; }
+.haiku-tracker .year-label { margin: 0 0 0.4em 2.6em; opacity: 0.7; }
+.haiku-tracker .month { display: grid; grid-template-columns: 2em repeat(5, 14px); gap: 3px; margin-bottom: 3px; align-items: center; }
+.haiku-tracker .month-label { font-size: 0.8em; opacity: 0.6; }
 .haiku-tracker .cell { aspect-ratio: 1; border-radius: 2px; background: #ccc; }
 .haiku-tracker .cell.before-start { background: transparent; border: 1px dotted #ddd; box-sizing: border-box; }
 .haiku-tracker .cell.posted-1 { background: #6cb86c; }
@@ -57,23 +55,26 @@ layout: default
   .haiku-tracker .cell.posted-3 { background: #2e8a2e; }
   .haiku-tracker .cell.future { background: transparent; border-color: #444; }
 }
-.haiku-tracker .legend { margin-top: 0.7em; opacity: 0.75; font-size: 0.8em; }
+.haiku-tracker .legend { flex-basis: 100%; opacity: 0.75; font-size: 0.8em; }
 .haiku-tracker .legend .cell { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: middle; margin: 0 0.2em 0 0.6em; aspect-ratio: auto; }
+/* pin beside the 760px text column once the window is wide enough to fit it */
+@media (min-width: 1080px) {
+  .haiku-tracker { position: fixed; top: 40px; left: calc(50% + 390px); width: 140px; max-height: calc(100vh - 60px); overflow-y: auto; margin: 0; }
+}
 </style>
 
 <div class="haiku-tracker">
-  {% for year_int in (start_year..last_year) %}
+  {% for year_int in (start_year..last_year) reversed %}
     {% assign new_year_noon = year_int | append: "-01-01 12:00:00" | date: "%s" | plus: 0 %}
     {% assign new_year_weekday = new_year_noon | date: "%w" | plus: 0 %}
     {% assign days_to_sunday = 7 | minus: new_year_weekday | modulo: 7 %}
     {% assign first_sunday = days_to_sunday | times: 86400 | plus: new_year_noon %}
     <div class="tracker-year">
-      <span class="year-label">{{ year_int }}</span>
-      <div class="months">
+      <div class="year-label">{{ year_int }}</div>
       {% for month_name in month_names %}
         {% assign month_number = forloop.index %}
         <div class="month">
-          <span class="month-label" title="{{ month_name }}">{{ month_name | slice: 0 }}</span>
+          <span class="month-label">{{ month_name }}</span>
           {% for week_index in (0..52) %}
             {% assign sunday = week_index | times: 604800 | plus: first_sunday %}
             {% assign sunday_year = sunday | date: "%Y" | plus: 0 %}
@@ -89,7 +90,6 @@ layout: default
           {% endfor %}
         </div>
       {% endfor %}
-      </div>
     </div>
   {% endfor %}
   <div class="legend">
