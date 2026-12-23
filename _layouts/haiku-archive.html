@@ -57,9 +57,9 @@ layout: default
 }
 .haiku-tracker .legend { flex-basis: 100%; opacity: 0.75; font-size: 0.8em; }
 .haiku-tracker .legend .cell { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: middle; margin: 0 0.2em 0 0.6em; aspect-ratio: auto; }
-/* pin beside the 760px text column once the window is wide enough to fit it */
+/* sit beside the 760px text column once the window is wide enough; with no `top` it starts level with the first haiku */
 @media (min-width: 1080px) {
-  .haiku-tracker { position: fixed; top: 40px; left: calc(50% + 390px); width: 140px; max-height: calc(100vh - 60px); overflow-y: auto; margin: 0; }
+  .haiku-tracker { position: absolute; left: calc(50% + 390px); width: 140px; margin: 0; }
 }
 </style>
 
